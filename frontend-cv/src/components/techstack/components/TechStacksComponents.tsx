@@ -6,30 +6,38 @@ import Pagination from '@mui/material/Pagination';
 import IconSection from "./IconSection";
 import { TechStack, TechStackPaginationResponse } from "@/gql/graphql";
 import LoadingTechStacks from "@/components/loader/LoadingTechStack";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { getTechStacksAll } from "@/query/techStack.query";
+import { useRouter, useSearchParams } from "next/navigation";
 type TechStackProps = {
-    categoryId: string;
+    data: TechStackPaginationResponse;
 };
 
-export default function TechStacksComponent({ categoryId = techStack.all }: TechStackProps) {
-    const defaultLimit = 10;
-    const categId = categoryId === techStack.all ? undefined : categoryId;
-    const [page, setPage] = useState(1);
-    const { data, isFetching, error } =
-        useQuery(getTechStacksAll({ limit: defaultLimit, page: page, categoryId: categId }));
+export default function TechStacksComponent({ data }: TechStackProps) {
+    const searchParams = useSearchParams();
+    const router = useRouter()
+    const page = parseInt(searchParams.get(techStack.searchPageCategory) || '1', 10);
+   
+    const updateParam = (value?: number) => {
+    const params = new URLSearchParams(searchParams)
+    const key = techStack.searchPageCategory
+    if (value) {
+      params.set(key, value.toString())
+    } else {
+      params.delete(key)
+    }
+
+    router.push(`?${params.toString()}`, { scroll: false })
+  }
 
     return (
         <>
-            {isFetching ? (
+            {/* {isFetching ? (
                 <IconSection>
                     <LoadingTechStacks length={5} />
                 </IconSection>
             ) : error ? (
                 <div>Error: {error.message}</div>
             ) : (
-                <>
+                <> */}
                     {(data as TechStackPaginationResponse).items.length > 0 ? (
                         <IconSection>
                             {
@@ -48,7 +56,7 @@ export default function TechStacksComponent({ categoryId = techStack.all }: Tech
                         </div>
                     )}
                     {(data as TechStackPaginationResponse).totalPages > 1 && (
-                        <Pagination count={(data as TechStackPaginationResponse).totalPages} page={page} onChange={(e, page) => setPage(page)} />
+                        <Pagination count={(data as TechStackPaginationResponse).totalPages} page={page} onChange={(e, page) => updateParam(page)} />
                     )}
 
                     <SkillButton active={true} key={`techStack-showed-buttons`}>
@@ -57,8 +65,8 @@ export default function TechStacksComponent({ categoryId = techStack.all }: Tech
                             {`Showing ${(data as TechStackPaginationResponse).items.length} of ${(data as TechStackPaginationResponse).total} tech stacks`}
                         </div>
                     </SkillButton>
-                </>
-            )}
+                {/* </>
+            )} */}
 
         </>
     );

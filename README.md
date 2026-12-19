@@ -59,7 +59,7 @@ sudo nano /etc/nginx/conf.d/cv-backend.conf
 
 server {
     listen 80;
-    server_name 18.202.249.110;
+    server_name 108.130.174.52;
 
     location / {
         proxy_pass http://localhost:4000;
@@ -128,3 +128,17 @@ terraform output github_actions_access_key_id
 terraform output -raw github_actions_secret_access_key
 
 ssh -i "ec2_cv_key_pair.pem" ec2-user@ec2-18-202-249-110.eu-west-1.compute.amazonaws.com
+
+
+sudo yum install -y certbot python3-certbot-nginx
+
+
+
+
+sudo amazon-linux-extras install epel -y
+sudo yum install -y certbot python3-certbot-nginx
+sudo systemctl status nginx
+
+Ssl set up
+
+https://thecodingskills.com/topic/1/517/Free-SSL-on-AWS-EC2-IP-Without-a-Domain-%7C-Nginx-HTTPS-Setup

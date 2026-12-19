@@ -17,6 +17,8 @@ export type Props = {
   searchParams: Promise<{
     [techStack.searchParam]?: string;
     [techStack.searchParamCategory]?: string;
+    [techStack.searchPage]?: string;
+    [techStack.searchPageCategory]?: string;
   }>
 }
 
@@ -30,8 +32,8 @@ export default async function Page({ searchParams }: Props) {
      <main className="flex flex-col items-center justify-between bg-gradient-to-r from-bg100 via-bg33 to-bg0">
       <FlyModelSection/>
       <AboutMeSection/>
-      <ProjectSection selectedTechId={params[techStack.searchParam]} />
-      <TechStackSection selectedCategoryId={params[techStack.searchParamCategory]}/>
+      <ProjectSection selectedTechId={params[techStack.searchParam]} selectedPage={params[techStack.searchPage]} />
+      <TechStackSection selectedCategoryId={params[techStack.searchParamCategory]} selectedPageCategory={params[techStack.searchPageCategory]} />
       <ExperienceSection/>
        {/* <PhotoSection/> */}
       </main>

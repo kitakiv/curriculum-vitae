@@ -93,7 +93,7 @@ export default function SliderComponent({ sliders }: { sliders: Slider[] }) {
                 <div key="sliders-images" className="transition duration-500 flex w-full h-full ease-out" style={{ transform: `translateX(-${state.sliderCount * 100}%)` }}>
                     {sliders.map((slider, index) => {
                         return (
-                            <>
+                           
                                 <div key={`image-slider-${slider.id}`} className="flex-shrink-0 w-[100%] h-full relative">
                                     {/* @eslint-disable-next-line */}
                                     {slider.sliderImage && (
@@ -104,7 +104,6 @@ export default function SliderComponent({ sliders }: { sliders: Slider[] }) {
                                         />
                                     )}
                                 </div>
-                            </>
                         )
                     })}
                 </div>

@@ -1,4 +1,4 @@
-
+'use client'
 import TextWhite from "@/components/text/TextWhite";
 import TextGray from "@/components/text/TextGray";
 import PinkButton from "@/components/button/PinkButton";

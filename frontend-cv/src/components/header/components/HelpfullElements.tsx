@@ -1,3 +1,4 @@
+'use client'
 import { GetUserMutation } from "@/gql/graphql";
 import header from "@/variables/header/header";
 import ThemeIcon from "./ThemeIcon";

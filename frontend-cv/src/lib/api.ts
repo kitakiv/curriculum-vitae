@@ -9,6 +9,9 @@ import { REFRESH_TOKEN_QUERY } from "@/graphql/auth.graphql";
 import { refreshTokens } from "@/query/auth.query";
 
 
+const ErrorThatIsNotHandled = "Token not found";
+const UnauthorizedErrorMessage = "Unauthorized";
+
 interface ApiConfig {
     baseUrl?: string;
     defaultHeaders?: Record<string, string>;
@@ -313,9 +316,15 @@ class RequestClient {
        
             const errorMessage = this.errorHandler.handleApiError(data);
             if (errorMessage.errors && errorMessage.errors.length > 0) {
-                console.error(`GraphQL Error: ${errorMessage.message}`, errorMessage.errors);
-                throw new ApiError(`GraphQL Error: ${errorMessage.message}
-                    ${errorMessage.errors.join('\n')}`, errorMessage.statusCode? errorMessage.statusCode: 500);
+                if (errorMessage.message === ErrorThatIsNotHandled || errorMessage.message === UnauthorizedErrorMessage) {
+                    return
+                } else {
+                    console.error(`GraphQL Error: ${errorMessage.message}`, errorMessage.errors);
+
+                    throw new ApiError(`GraphQL Error: ${errorMessage.message}
+                        ${errorMessage.errors.join('\n')}`, errorMessage.statusCode? errorMessage.statusCode: 500);
+                }
+                
             } else {
                 throw new ApiError(`GraphQL Error: ${errorMessage.message}`, errorMessage.statusCode ? errorMessage.statusCode : 500);
             }

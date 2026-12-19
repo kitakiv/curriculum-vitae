@@ -6,29 +6,22 @@ import {
   GetProjectsPaginationQueryVariables,
   ProjectPaginationResponse
 } from "@/gql/graphql";
-import { fetchGraphQL } from "./graphql";
+
+import { apiClient } from "@/lib/api";
+import { cache } from "react";
 
 
 
-function getProjectsAll({ limit, page, techId }: { limit: number, page: number, techId: string | null }) {
-  return queryOptions({
-    queryKey: ['projects', { limit, page, techId }],
-    queryFn: ({ queryKey }): Promise<ProjectPaginationResponse> => {
-      const [_, { limit, page, techId }] = queryKey as [string, { limit: number, page: number, techId: string | null }];
-      return fetchProjects({ limit, page, techId });
-    },
-    placeholderData: keepPreviousData,
-  })
-}
-
-
-const fetchProjects = async ({ limit, page, techId }: { limit: number, page: number, techId: string | null }): Promise<ProjectPaginationResponse> => {
-  const responce = await fetchGraphQL<GetProjectsPaginationQuery, GetProjectsPaginationQueryVariables>(PROJECTS_GET_PAGINATED_QUERY, { variables: { limit, page, techId } });
-  if (responce.data.projectsPagination) {
-    return responce.data.projectsPagination;
+async function getProjects({ limit, page, techId }: { limit: number, page: number, techId: string | null }): Promise<ProjectPaginationResponse> {
+  try {
+    const res = await apiClient.fetchGraphQL<{data: ProjectPaginationResponse}>(PROJECTS_GET_PAGINATED_QUERY, { variables: { limit, page, techId } });
+    return res.data.data.projectsPagination;
+  } catch (error) {
+    console.error("Failed to fetch projects:", error);
+    throw error;
   }
-  throw new Error("Failed to fetch projects");
 }
 
+const getProjectsCached = cache(getProjects);
 
-export { getProjectsAll };
+export { getProjects, getProjectsCached };

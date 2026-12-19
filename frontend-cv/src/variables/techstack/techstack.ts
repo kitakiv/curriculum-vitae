@@ -12,7 +12,10 @@ const techStack = {
     portfolio: "Technical Expertise",
     all: "All",
     searchParam: "techId",
-    searchParamCategory: "categoryId"
+    searchParamCategory: "categoryId",
+    searchPage: "techPage",
+    searchPageCategory: "categoryPage",
+    limit: 1,
 }
 
 const buttons = ["All", "Frontend", "Backend", "DevOps", "Testing", "Design", "Database", "Other"];
