@@ -3,11 +3,13 @@ import FollowButton from "@/components/button/FollowButton";
 import FadeInSection from "@/components/animation/FadeInSection";
 import projects from "@/variables/projects/projects";
 import { GetContactsQuery } from "@/gql/graphql";
+import { contactsDefault } from "@/variables/footer/footer";
 
 export default function FollowMe({followContacts}: {followContacts: GetContactsQuery["contacts"]}) {
+    const contacts = followContacts.length > 0 ? followContacts : contactsDefault
     return (
             <div className="grid grid-cols-2 lg:gap-6 sm:gap-4 gap-2">
-                {followContacts.map((contact) => (
+                {contacts.map((contact) => (
                     <FadeInSection key={contact.id} >
                     <a  href={contact.contactLink} target="_blank" rel="noopener noreferrer">
                         <FollowButton tailwind="flex gap-2">

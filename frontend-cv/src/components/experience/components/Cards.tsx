@@ -63,22 +63,23 @@ export default function Cards({ certificates }: { certificates: GetCertificatesQ
         certificates.map((certificate: Certificate, index: number) => {
             const colorRound = colors[index % colors.length];
             const image = certificate.certificateImage ? certificate.certificateImage : experiences.defaultImage;
+            const link = certificate.certificateLink ? certificate.certificateLink : `/${certificate.id}?${experiences.redirectQuery}=${encodeURI(image)}`;
             return (
-                <Link className="timeline-card relative z-10 xl:grid lg:grid xl:grid-cols-3 lg:grid-cols-3 flex-col  hover:shadow-lg hover:shadow-txSecond xl:rounded-s-3xl lg:rounded-s-3xl md:rounded-t-3xl sm:rounded-t-3xl rounded-t-3xl transition-all duration-700 liquidGlass-elem" key={certificate.id} href={`/${certificate.id}?${experiences.redirectQuery}=${encodeURI(image)}`} passHref>
+                <Link className="timeline-card relative z-10 xl:grid lg:grid xl:grid-cols-3 lg:grid-cols-3 flex-col  hover:shadow-lg hover:shadow-txSecond xl:rounded-s-3xl lg:rounded-s-3xl md:rounded-t-3xl sm:rounded-t-3xl rounded-t-3xl transition-all duration-700 liquidGlass-elem" key={certificate.id} href={link} passHref>
                     <ProgressRounds tailwind="timeline-round" colorRound={colorRound} />
                     <ArrowWrapper tailwind="grid col-span-1">
                         <img className=" xl:rounded-s-3xl lg:rounded-s-3xl md:rounded-t-3xl sm:rounded-t-3xl rounded-t-3xl object-cover  image-mask-right xl:h-full lg:h-full md:w-full sm:w-full w-full" src={image} alt={certificate.certificateTitle} />
                     </ArrowWrapper>
                     <CardWrapper tailwind="col-span-2 grid grid-rows-6 padding-elements liquid-glass-burger">
-                    <MainText tailwind="row-span-1">{certificate.certificateTitle}</MainText>
-                    <MiddleText tailwind="text-txSecond opacity-80 row-span-3 row-start-2 row-end-4 flex items-center">
+                    <MainText tailwind="row-span-1 text-wrap">{certificate.certificateTitle}</MainText>
+                    <MiddleText tailwind="text-txSecond opacity-80 row-span-3 row-start-2 row-end-4 flex items-center flex-wrap">
                         {certificate.certificateDescription}
                     </MiddleText>
-                    <MiddleText tailwind="text-txSecond font-bold opacity-80 row-span-1 row-start-5 row-end-6">
+                    <MiddleText tailwind="text-txSecond font-bold opacity-80 row-span-1 row-start-5 row-end-6 flex-wrap">
                         <img src={experiences.periodSvg} alt={experiences.periodSvg} className="w-5 h-5 inline mr-2" />
                         {`${certificate.certificatePeriodStart} - ${certificate.certificatePeriodEnd}`}
                     </MiddleText>
-                    <MiddleText tailwind="text-txSecond font-bold opacity-80 row-span-1 row-start-6 row-end-7">
+                    <MiddleText tailwind="text-txSecond font-bold opacity-80 row-span-1 row-start-6 row-end-7 flex-wrap">
                         <img src={experiences.companySvg} alt={experiences.companySvg} className="w-5 h-5 inline mr-2" />
                         {certificate.certificateCompany}
                     </MiddleText>

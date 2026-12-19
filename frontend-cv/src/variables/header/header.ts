@@ -3,7 +3,7 @@ import { Profile } from "@/gql/graphql";
 
 const header = {
     name: "Victoria",
-    surname: "Surename",
+    surname: "Nykytenko",
     id: "header",
     button: "Learn About Me",
     firstTitle: "fullstack",
@@ -13,8 +13,8 @@ const header = {
     text: "Hi, I'm Victoria — a developer, dancer, and dream chaser. Creating digital",
     arrow: "/svg/arrow.svg",
     location: "Kyiv, Ukraine",
-    email: "kit@gmail.com",
-    phone: "+380931234567",
+    email: "kitakiv@gmail.com",
+    phone: "+380500229112",
     defaultImageChange: 7000,
     buttonSignUp: {
         text: "Sign up",
@@ -38,7 +38,7 @@ const deafultProfile: Profile = {
     name: "Victoria",
     surname: "Nykytenko",
     email: "kitakiv@gmail.com",
-    phone: "+380931234567",
+    phone: "+380500229112",
     location: "Kyiv, Ukraine",
     typingText: "Hi, I'm Victoria — a developer, dancer, and dream chaser. Creating digital",
     profilePhotos: ["/image/developer.jpg", "/image/developer3.jpg", "/image/developer2.jpg"],

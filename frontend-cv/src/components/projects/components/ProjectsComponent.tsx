@@ -5,11 +5,7 @@ import FadeInSection from "@/components/animation/FadeInSection";
 import techStack, { buttons } from "@/variables/techstack/techstack";
 import flyModel from "@/variables/3d/flymodel";
 import SkillButton from "@/components/button/SkillButton";
-import { getProjectsAll } from "@/query/project.query";
-import { useQuery } from "@tanstack/react-query";
 import Pagination from '@mui/material/Pagination';
-import React from "react";
-import LoadingProject from "@/components/loader/LoadingProject";
 import { ProjectPaginationResponse } from "@/gql/graphql";
 import { Project } from "@/gql/graphql";
 import { useRouter, useSearchParams } from 'next/navigation'

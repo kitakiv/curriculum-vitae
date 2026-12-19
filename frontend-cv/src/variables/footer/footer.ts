@@ -44,4 +44,31 @@ const footer = {
 }
 
 
+export const contactsDefault: {
+  contactLink: string;
+  contactName: string;
+  contactSvg?: string | null;
+  id: string;
+}[] = [
+  {
+    id: "telegram",
+    contactName: "Telegram",
+    contactLink: "https://t.me/kitakiv",
+    contactSvg: "/svg/telegram.svg",
+  },
+  {
+    id: "instagram",
+    contactName: "Instagram",
+    contactLink: "https://www.instagram.com/vika_nykytenko?avpt=MTljMTN0MnJicWRxMg%3D%3D&utm_source=qr",
+    contactSvg: "/svg/instagram.svg",
+  },
+  {
+    id: "github",
+    contactName: "GitHub",
+    contactLink: "https://github.com/kitakiv",
+    contactSvg: "/svg/github.svg",
+  },
+];
+
+
 export default footer;

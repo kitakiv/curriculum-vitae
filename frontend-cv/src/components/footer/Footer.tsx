@@ -9,9 +9,11 @@ import FadeInSection from "@/components/animation/FadeInSection";
 import { getProfileCached } from "@/query/profile.query";
 import { GetContactsQuery, GetProfileQuery } from "@/gql/graphql";
 import { getContactsCached } from "@/query/contact.query";
+import { deafultProfile } from "@/variables/header/header";
+import { contactsDefault } from "@/variables/footer/footer";
 export default async function Footer() {
-    const profile: GetProfileQuery["profile"] = await getProfileCached();
-    const contacts: GetContactsQuery["contacts"] = await getContactsCached();
+    const profile: GetProfileQuery["profile"] = deafultProfile;
+    const contacts: GetContactsQuery["contacts"] = contactsDefault;
     return (
         <footer className="bg-gradient-to-b from-bg33 to-bg0" id={footer.id}>
             <div className="w-full flex flex-col lg:pt-14 md:py-12 sm:py-11 py-8 lg:px-6 md:px-6 sm:px-4 px-2 gap-4">
