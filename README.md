@@ -1,144 +1,177 @@
-cd backend-cv/terraform
-terraform init
-terraform apply -var="db_password=XXX" -var="ec2_key_name=your-key-pair-name"
+# Curriculum Vitae — Frontend
 
+# Deoloy
 
- Get outputs and fill your .env on EC2
+[Deploy link](https://curriculum-vitae-p6ri-kappa.vercel.app/)
 
-terraform output ec2_public_ip       # → add to GitHub Secret EC2_HOST
-terraform output -raw rds_endpoint   # → POSTGRES_HOST in .env
-terraform output -raw s3_aws_secret_access_key  # → AWS_SECRET_ACCESS_KEY
+A personal portfolio and CV application built with Next.js 16, featuring 3D animations, an admin dashboard, Google OAuth, and a GraphQL backend integration.
 
+---
 
+## Tech Stack
 
-3. Add GitHub Secrets (Settings → Secrets → Actions)
+| Category | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS, MUI |
+| 3D | Three.js, React Three Fiber, Drei |
+| Animation | GSAP, ScrollTrigger |
+| State | Redux Toolkit |
+| GraphQL | GraphQL Codegen, typed document nodes |
+| Auth | JWT (httpOnly cookies), Google OAuth |
+| Forms | Formik, Yup |
+| Deployment | Vercel |
 
-Secret	Value
-EC2_HOST	Elastic IP from terraform output
-EC2_SSH_KEY	contents of your .pem key file
-BACKEND_ENV	entire contents of your filled .env
-4. Push to main → GitHub Actions builds the Docker image on EC2 and restarts the containers automatically.
+---
 
+## Features
 
-Now you need to:
+- **Portfolio sections** — About Me, Projects, Tech Stack, Experience, Photo Gallery
+- **3D butterfly** — animated GSAP scroll-driven butterfly model
+- **3D robot** — interactive Three.js robot in the experience section
+- **Admin dashboard** — full CRUD for all resources (projects, certificates, tech stacks, roles, users, sliders)
+- **Authentication** — JWT login/signup, Google OAuth, email verification, forgot/reset password
+- **Themes** — light, dark, blue themes via CSS variables
+- **Liquid glass UI** — custom glassmorphism component system
+- **Parallel routes** — modal intercepting routes for certificate preview
 
-SSH into EC2 and set up the environment
+---
 
-Build and run the app
+## Project Structure
 
-Set up Nginx + SSL
+```
+src/
+├── app/                  # Next.js App Router pages
+│   ├── admin/dashboard/  # Admin panel with parallel routes
+│   ├── login/            # Login page
+│   ├── signup/           # Signup page
+│   ├── password/         # Forgot / reset / change password
+│   ├── profile/          # User profile page
+│   └── @model/           # Parallel route for modals
+├── components/           # UI components
+│   ├── 3D/               # Three.js butterfly and robot
+│   ├── admin/            # Admin CRUD forms and tables
+│   ├── header/           # Header with auth buttons
+│   ├── footer/           # Footer with contacts
+│   ├── experience/       # Certificate cards + timeline
+│   ├── projects/         # Project cards + slider
+│   ├── techstack/        # Tech stack grid
+│   └── loader/           # Skeletons and loading states
+├── actions/              # Next.js server actions
+├── query/                # GraphQL query functions
+├── graphql/              # GraphQL document nodes
+├── gql/                  # Generated GraphQL types (codegen)
+├── lib/                  # API client, auth helpers, error handler
+├── store/                # Redux store and slices
+├── features/             # Redux slices (theme, form, position)
+├── variables/            # Static config and constants
+└── styles/               # Global CSS, Tailwind, liquid glass
+```
 
-Step 1 — SSH into EC2
+---
 
-ssh -i your-key.pem ec2-user@<ec2-public-ip>
-Step 2 — Create .env on EC2
-cd /app
-nano .env
+## Getting Started
 
-Fill it using .env.production.example as reference. Get the RDS endpoint from:
+### Prerequisites
 
-# on your local machine
-cd backend-cv/terraform
-terraform output -raw rds_endpoint
-terraform output -raw s3_aws_secret_access_key
+- Node.js 20+
+- Running backend (see `backend-cv/`)
 
+### Installation
 
-Step 3 — Copy code & build Docker image
+```bash
+cd frontend-cv
+npm install
+```
 
-cd /app
-docker build -t cv-backend:latest .
-docker compose -f docker-compose.prod.yml up -d
+### Environment Variables
 
-Step 4 — Install and configure Nginx
-sudo yum install -y nginx
-sudo systemctl enable nginx
-sudo systemctl start nginx
+Copy the example env file:
 
-sudo nano /etc/nginx/conf.d/cv-backend.conf
+```bash
+cp .example.env .env
+```
 
+Fill in the values:
 
-server {
-    listen 80;
-    server_name 108.130.174.52;
+```env
+BACKEND_URL=http://localhost:4000
+NEXT_PUBLIC_BACKEND_URL=http://localhost:4000/google/login
+NODE_ENV=development
+CLIENT_GOOGLE_ID=your-google-client-id
+CLIENT_GOOGLE_SECRET=your-google-client-secret
+```
 
-    location / {
-        proxy_pass http://localhost:4000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_cache_bypass $http_upgrade;
-    }
-}
+### Run Development Server
 
+```bash
+npm run dev
+```
 
-sudo nginx -t
-sudo systemctl reload nginx
+Open [http://localhost:3000](http://localhost:3000)
 
+---
 
-Option 1 — SSH Tunnel through EC2 (recommended, no infrastructure changes)
+## GraphQL Codegen
 
-EC2 is in the public subnet and can reach RDS. Use it as a jump host:
-ssh -i your-key.pem -L 5432:<rds-endpoint>:5432 ec2-user@<ec2-public-ip> -N
+Types are auto-generated from the backend schema. After any backend schema change run:
 
-Then in your DB client (DBeaver, TablePlus, pgAdmin) connect to:
+```bash
+npm run codegen
+```
 
-Host:     localhost
-Port:     5432
-User:     postgres
-Password: <your-db-password>
-Database: nestjs_postgres_db
+This regenerates `src/gql/graphql.ts` with fully typed mutations and queries.
 
+---
 
+## Admin Dashboard
 
+Available at `/admin/dashboard` — requires a user with admin role.
 
-Quickest fix — run the SQL manually via your SSH tunnel:
+Manages:
+- Projects
+- Certificates
+- Tech Stacks & Categories
+- Sliders
+- Contacts
+- Profile
+- Users & Roles
 
-Connect to RDS through your tunnel in DBeaver/TablePlus and check:
+---
 
--- see what schemas exist
-SELECT schema_name FROM information_schema.schemata;
+## Authentication Flow
 
--- see all tables
-SELECT table_name FROM information_schema.tables WHERE table_schema = 'public';
+1. User signs up → verification email sent
+2. User verifies email → account activated
+3. Login → JWT access token stored in httpOnly cookie
+4. Access token expires → auto-refresh via refresh token
+5. Google OAuth → redirect to `/google/login` on backend
 
+---
 
-ssh -i your-key.pem ec2-user@<ec2-public-ip>
-cd /app
-docker compose -f docker-compose.prod.yml down
-docker compose -f docker-compose.prod.yml up -d
-docker logs cv-backend --follow
+## Deployment
 
+Deployed on **Vercel** — automatic deployments on push to `main`.
 
-The TypeORM connection is fine. The problem is synchronize: true is not creating tables because RDS requires you to be connected to the correct schema.
+Set these environment variables in Vercel dashboard:
 
-Check what's actually in the database right now via your SSH tunnel:
+| Variable | Description |
+|---|---|
+| `BACKEND_URL` | EC2 backend URL |
+| `NEXT_PUBLIC_BACKEND_URL` | Public backend URL for Google OAuth |
+| `CLIENT_GOOGLE_ID` | Google OAuth client ID |
+| `CLIENT_GOOGLE_SECRET` | Google OAuth client secret |
+| `NODE_ENV` | `production` |
 
-SELECT table_name FROM information_schema.tables WHERE table_schema = 'public';
+---
 
-Copy
-sql
-If it's empty, the issue is TypeORM is connecting but not running CREATE TABLE. This happens when the database exists but was created without the public schema in some RDS setups.
+## Scripts
 
-Fix it by running this in your RDS connection:
-
-terraform output github_actions_access_key_id
-terraform output -raw github_actions_secret_access_key
-
-ssh -i "ec2_cv_key_pair.pem" ec2-user@ec2-18-202-249-110.eu-west-1.compute.amazonaws.com
-
-
-sudo yum install -y certbot python3-certbot-nginx
-
-
-
-
-sudo amazon-linux-extras install epel -y
-sudo yum install -y certbot python3-certbot-nginx
-sudo systemctl status nginx
-
-Ssl set up
-
-https://thecodingskills.com/topic/1/517/Free-SSL-on-AWS-EC2-IP-Without-a-Domain-%7C-Nginx-HTTPS-Setup
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server with Turbopack |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run codegen` | Regenerate GraphQL types |
