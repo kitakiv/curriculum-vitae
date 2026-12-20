@@ -5,6 +5,7 @@ import { ExperienceCard } from "@/types/index";
 import Link from "next/link";
 import MainText from "@/components/text/MainText";
 import MiddleText from "@/components/text/MiddleText";
+import Image from "next/image";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
