@@ -12,8 +12,9 @@ import BurgerMenu from "./components/BurgerMenu";
 import BurgerIcon from "./components/BurgerIcon";
 import HelpfullElements from "./components/HelpfullElements";
 import MainLink from "./components/MainLink";
+import { deafultProfile } from "@/variables/header/header";
 export default async function Header({ user }: { user: GetUserMutation["getUser"] | false }) {
-    const profile: GetProfileQuery["profile"] = await getProfileCached();
+    const profile: GetProfileQuery["profile"] = deafultProfile;
     return (
             <header id={header.id}>
 

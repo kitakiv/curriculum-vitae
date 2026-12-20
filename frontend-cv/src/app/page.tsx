@@ -35,7 +35,7 @@ export type Props = {
 
 export default async function Page({ searchParams }: Props) {
   const params = await searchParams;
-  const user: GetUserMutation['getUser'] | false = await getMe();
+  const user: GetUserMutation['getUser'] | false = false;
 
   return (
     <>
