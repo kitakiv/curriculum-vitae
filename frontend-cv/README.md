@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Curriculum Vitae — Frontend
+
+A personal portfolio and CV application built with Next.js 16, featuring 3D animations, an admin dashboard, Google OAuth, and a GraphQL backend integration.
+
+---
+
+## Tech Stack
+
+| Category | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS, MUI |
+| 3D | Three.js, React Three Fiber, Drei |
+| Animation | GSAP, ScrollTrigger |
+| State | Redux Toolkit |
+| GraphQL | GraphQL Codegen, typed document nodes |
+| Auth | JWT (httpOnly cookies), Google OAuth |
+| Forms | Formik, Yup |
+| Deployment | Vercel |
+
+---
+
+## Features
+
+- **Portfolio sections** — About Me, Projects, Tech Stack, Experience, Photo Gallery
+- **3D butterfly** — animated GSAP scroll-driven butterfly model
+- **3D robot** — interactive Three.js robot in the experience section
+- **Admin dashboard** — full CRUD for all resources (projects, certificates, tech stacks, roles, users, sliders)
+- **Authentication** — JWT login/signup, Google OAuth, email verification, forgot/reset password
+- **Themes** — light, dark, blue themes via CSS variables
+- **Liquid glass UI** — custom glassmorphism component system
+- **Parallel routes** — modal intercepting routes for certificate preview
+
+---
+
+## Project Structure
+
+```
+src/
+├── app/                  # Next.js App Router pages
+│   ├── admin/dashboard/  # Admin panel with parallel routes
+│   ├── login/            # Login page
+│   ├── signup/           # Signup page
+│   ├── password/         # Forgot / reset / change password
+│   ├── profile/          # User profile page
+│   └── @model/           # Parallel route for modals
+├── components/           # UI components
+│   ├── 3D/               # Three.js butterfly and robot
+│   ├── admin/            # Admin CRUD forms and tables
+│   ├── header/           # Header with auth buttons
+│   ├── footer/           # Footer with contacts
+│   ├── experience/       # Certificate cards + timeline
+│   ├── projects/         # Project cards + slider
+│   ├── techstack/        # Tech stack grid
+│   └── loader/           # Skeletons and loading states
+├── actions/              # Next.js server actions
+├── query/                # GraphQL query functions
+├── graphql/              # GraphQL document nodes
+├── gql/                  # Generated GraphQL types (codegen)
+├── lib/                  # API client, auth helpers, error handler
+├── store/                # Redux store and slices
+├── features/             # Redux slices (theme, form, position)
+├── variables/            # Static config and constants
+└── styles/               # Global CSS, Tailwind, liquid glass
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- Running backend (see `backend-cv/`)
+
+### Installation
+
+```bash
+cd frontend-cv
+npm install
+```
+
+### Environment Variables
+
+Copy the example env file:
+
+```bash
+cp .example.env .env
+```
+
+Fill in the values:
+
+```env
+BACKEND_URL=http://localhost:4000
+NEXT_PUBLIC_BACKEND_URL=http://localhost:4000/google/login
+NODE_ENV=development
+CLIENT_GOOGLE_ID=your-google-client-id
+CLIENT_GOOGLE_SECRET=your-google-client-secret
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## GraphQL Codegen
 
-## Learn More
+Types are auto-generated from the backend schema. After any backend schema change run:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run codegen
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This regenerates `src/gql/graphql.ts` with fully typed mutations and queries.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Admin Dashboard
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Available at `/admin/dashboard` — requires a user with admin role.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Manages:
+- Projects
+- Certificates
+- Tech Stacks & Categories
+- Sliders
+- Contacts
+- Profile
+- Users & Roles
+
+---
+
+## Authentication Flow
+
+1. User signs up → verification email sent
+2. User verifies email → account activated
+3. Login → JWT access token stored in httpOnly cookie
+4. Access token expires → auto-refresh via refresh token
+5. Google OAuth → redirect to `/google/login` on backend
+
+---
+
+## Deployment
+
+Deployed on **Vercel** — automatic deployments on push to `main`.
+
+Set these environment variables in Vercel dashboard:
+
+| Variable | Description |
+|---|---|
+| `BACKEND_URL` | EC2 backend URL |
+| `NEXT_PUBLIC_BACKEND_URL` | Public backend URL for Google OAuth |
+| `CLIENT_GOOGLE_ID` | Google OAuth client ID |
+| `CLIENT_GOOGLE_SECRET` | Google OAuth client secret |
+| `NODE_ENV` | `production` |
+
+---
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server with Turbopack |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run codegen` | Regenerate GraphQL types |

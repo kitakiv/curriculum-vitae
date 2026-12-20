@@ -5,9 +5,10 @@ import SliderComponent from "./components/Slider"
 import FadeInSection from "@/components/animation/FadeInSection"
 import TextPortfolio from "../text/TextPortfolio"
 import { getSlidersCached } from "@/query/slider.query"
+import { defaultSliders } from "@/variables/aboutme/aboutme"
 
 export default async function AboutMeSection() {
-    const sliders = await getSlidersCached();
+    const sliders = defaultSliders;
     return (
         <section className="flex relative z-10 flex-col min-h-screen items-center justify-center gap-4 w-full padding overflow-hidden" id={aboutme.id}>
             <FadeInSection>
