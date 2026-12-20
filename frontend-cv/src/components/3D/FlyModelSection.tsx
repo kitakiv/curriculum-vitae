@@ -5,7 +5,6 @@ import FlyModel from "@/components/3D/butterfly/FlyModel";
 import flyModel from "@/variables/3d/flymodel";
 import header from "@/variables/header/header";
 import Loader from "./Loader";
-
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useRef, useState } from "react";
 import * as THREE from "three";
@@ -124,15 +123,15 @@ export default function FlyModelSection() {
           transformOrigin: "center center",
         }}
       >
-        <Suspense fallback={<Loader />}>
-          <Canvas>
+        <Canvas>
             <directionalLight
               position={[0, 0, 5]}
               intensity={8}
             />
-            <FlyModel rotation={[0, rotateY, 0]} />
+            <Suspense fallback={<Loader />}>
+              <FlyModel rotation={[0, rotateY, 0]} />
+            </Suspense>
           </Canvas>
-        </Suspense>
       </div>
     </section>
   );
