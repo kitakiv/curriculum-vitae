@@ -41,7 +41,7 @@ const deafultProfile: Profile = {
     phone: "+380500229112",
     location: "Kyiv, Ukraine",
     typingText: "Hi, I'm Victoria — a developer, dancer, and dream chaser. Creating digital",
-    profilePhotos: ["/image/developer.jpg", "/image/developer3.jpg", "/image/developer2.jpg"],
+    profilePhotos: ["https://cv-uploads-images-for-cv-backend-vika.s3.eu-west-1.amazonaws.com/profile/b188afa8-6277-4765-9f1f-54928588a9ec/1bdc9b3d-5061-452c-ab47-9b6caee2bdf0.png", "https://cv-uploads-images-for-cv-backend-vika.s3.eu-west-1.amazonaws.com/profile/b188afa8-6277-4765-9f1f-54928588a9ec/73386b28-7bda-4d65-94d7-c9e9e1d0f039.png", "https://cv-uploads-images-for-cv-backend-vika.s3.eu-west-1.amazonaws.com/profile/b188afa8-6277-4765-9f1f-54928588a9ec/7b73ad0c-bb8b-4287-8682-87138bad1a3d.png"],
 }
 
 export { deafultProfile };
